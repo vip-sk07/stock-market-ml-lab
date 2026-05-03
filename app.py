@@ -11,7 +11,7 @@ from styles import apply_styles
 from components import data_explorer, visual_analytics, model_lab, scenario_sim, system_info
 
 # Configuration
-DEFAULT_DATASET = Path("../Dataset/Stock-Market-Dataset.csv")
+DEFAULT_DATASET = Path("dataset/Stock-Market-Dataset.csv")
 
 def main():
     st.set_page_config(
