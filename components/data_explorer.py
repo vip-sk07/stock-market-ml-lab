@@ -62,33 +62,3 @@ def render(df: pd.DataFrame):
             }
         )
         st.dataframe(summary, width="stretch")
-
-    st.markdown("### 🤖 Automated Feature Engineering")
-    if st.button("Generate AI Features", key="gen_features"):
-        with st.spinner("Generating features..."):
-            from utils.preprocessing import generate_automated_features
-            df_enhanced = generate_automated_features(df)
-            st.session_state["dataframe"] = df_enhanced
-            st.success(f"Generated {len(df_enhanced.columns) - len(df.columns)} new features!")
-            st.rerun()
-
-    st.markdown("### 📡 Real-Time Data Integration")
-    ticker = st.text_input("Enter Stock Ticker (e.g., AAPL)", key="ticker")
-    if st.button("Fetch Live Data", key="fetch_live"):
-        if ticker:
-            with st.spinner("Fetching live data..."):
-                try:
-                    import yfinance as yf
-                except ImportError:
-                    st.error("The `yfinance` package is not installed. Run: `pip install yfinance` inside your venv.")
-                    return
-                try:
-                    data = yf.download(ticker, period="1mo", interval="1d")
-                    data.reset_index(inplace=True)
-                    st.session_state["dataframe"] = data
-                    st.success(f"Fetched live data for {ticker}")
-                    st.rerun()
-                except Exception as e:
-                    st.error(f"Error fetching data: {str(e)}")
-        else:
-            st.warning("Please enter a ticker symbol.")

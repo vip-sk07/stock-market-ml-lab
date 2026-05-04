@@ -65,31 +65,6 @@ def make_preprocessor(df: pd.DataFrame, feature_cols: list[str]):
             ),
         ]
     )
-def generate_automated_features(df: pd.DataFrame, entity_id: str = "index") -> pd.DataFrame:
-    """Generate automated features using Featuretools"""
-    try:
-        import featuretools as ft
-    except ImportError:
-        raise ImportError(
-            "featuretools is not installed. Run: pip install featuretools"
-        )
-    # Create an entityset
-    es = ft.EntitySet(id="stock_data")
-
-    # Add entity
-    df_copy = df.reset_index().rename(columns={"index": entity_id})
-    es = es.add_entity("stocks", df_copy, entity_id)
-
-    # Run deep feature synthesis
-    features, feature_defs = ft.dfs(entityset=es, target_entity="stocks", max_depth=2, verbose=False)
-
-    # Remove original columns to avoid duplication
-    new_features = features.drop(columns=[col for col in df.columns if col in features.columns])
-
-    # Merge back
-    result = pd.concat([df, new_features], axis=1)
-
-    return result
 
 def default_feature_choices(df: pd.DataFrame, target: str | None = None) -> list[str]:
     preferred = [

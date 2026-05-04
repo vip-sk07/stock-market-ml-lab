@@ -8,7 +8,7 @@ from utils.preprocessing import load_data
 from styles import apply_styles
 
 # Import Components
-from components import data_explorer, visual_analytics, model_lab, scenario_sim, system_info
+from components import data_explorer, visual_analytics, model_lab, scenario_sim, system_info, recommender
 
 # Configuration
 DEFAULT_DATASET = Path("dataset/Stock-Market-Dataset.csv")
@@ -46,6 +46,7 @@ def main():
         ("Visual Analytics", "📈"),
         ("Model Laboratory", "🔍"),
         ("Scenario Simulator", "🎯"),
+        ("Smart Recommender", "💡"),
         ("System Info", "ℹ️"),
     ]
     
@@ -56,6 +57,7 @@ def main():
                               st.session_state.get("clf_model") is not None),
         "Scenario Simulator": (st.session_state.get("reg_model") is not None or
                                  st.session_state.get("clf_model") is not None),
+        "Smart Recommender": True,
         "System Info": True,
     }
 
@@ -81,9 +83,8 @@ def main():
                 <h1 class="main-header" style="margin: 0;">Stock Market ML Lab</h1>
                 <p style="color: #8b949e; margin: 0; font-size: 0.9rem;">PROFESSIONAL ANALYTICS TERMINAL • SYLLABUS v4.0</p>
             </div>
-            <div style="background: rgba(35, 134, 54, 0.1); padding: 8px 16px; border-radius: 20px; border: 1px solid rgba(35, 134, 54, 0.3); display: flex; align-items: center; gap: 8px;">
-                <div class="live-badge" style="width: 8px; height: 8px; padding: 0; border-radius: 50%;"></div>
-                <span style="color: #3fb950; font-weight: 700; font-size: 0.8rem;">ENGINE ONLINE</span>
+            <div style="background: rgba(35, 134, 54, 0.1); padding: 8px 16px; border-radius: 20px; border: 1px solid rgba(35, 134, 54, 0.3);">
+                <span style="color: #3fb950; font-weight: 700; font-size: 0.8rem;">ENGINE STABLE</span>
             </div>
         </div>
     """, unsafe_allow_html=True)
@@ -97,6 +98,8 @@ def main():
         model_lab.render(df)
     elif page == "🎯 Scenario Simulator":
         scenario_sim.render(df)
+    elif page == "💡 Smart Recommender":
+        recommender.render(df)
     elif page == "ℹ️ System Info":
         system_info.render(df)
 
