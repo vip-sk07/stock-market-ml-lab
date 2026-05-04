@@ -42,27 +42,27 @@ def main():
 
     # Page Definitions
     nav_items = [
-        ("Data Explorer", "📊"),
-        ("Visual Analytics", "📈"),
-        ("Model Laboratory", "🔍"),
-        ("Scenario Simulator", "🎯"),
-        ("Smart Recommender", "💡"),
-        ("System Info", "ℹ️"),
+        ("Market Overview", "📊"),
+        ("Charts & Trends", "📈"),
+        ("AI Predictions", "🧠"),
+        ("What-If Planner", "🎯"),
+        ("Buy Suggestions", "💡"),
+        ("About", "ℹ️"),
     ]
     
     model_status = {
-        "Data Explorer":    True,
-        "Visual Analytics": st.session_state.get("dataframe") is not None,
-        "Model Laboratory": (st.session_state.get("reg_model") is not None or
-                              st.session_state.get("clf_model") is not None),
-        "Scenario Simulator": (st.session_state.get("reg_model") is not None or
-                                 st.session_state.get("clf_model") is not None),
-        "Smart Recommender": True,
-        "System Info": True,
+        "Market Overview": True,
+        "Charts & Trends": st.session_state.get("dataframe") is not None,
+        "AI Predictions": (st.session_state.get("reg_model") is not None or
+                            st.session_state.get("clf_model") is not None),
+        "What-If Planner": (st.session_state.get("reg_model") is not None or
+                             st.session_state.get("clf_model") is not None),
+        "Buy Suggestions": True,
+        "About": True,
     }
 
     if "current_page" not in st.session_state:
-        st.session_state["current_page"] = "📊 Data Explorer"
+        st.session_state["current_page"] = "📊 Market Overview"
 
     st.sidebar.markdown('<p style="color: #8b949e; font-size: 0.8rem; font-weight: 600; margin-bottom: 10px; margin-top: 20px;">NAVIGATION</p>', unsafe_allow_html=True)
     for name, icon in nav_items:
@@ -90,17 +90,17 @@ def main():
     """, unsafe_allow_html=True)
 
     # Route to Components
-    if page == "📊 Data Explorer":
+    if page == "📊 Market Overview":
         data_explorer.render(df)
-    elif page == "📈 Visual Analytics":
+    elif page == "📈 Charts & Trends":
         visual_analytics.render(df)
-    elif page == "🔍 Model Laboratory":
+    elif page == "🧠 AI Predictions":
         model_lab.render(df)
-    elif page == "🎯 Scenario Simulator":
+    elif page == "🎯 What-If Planner":
         scenario_sim.render(df)
-    elif page == "💡 Smart Recommender":
+    elif page == "💡 Buy Suggestions":
         recommender.render(df)
-    elif page == "ℹ️ System Info":
+    elif page == "ℹ️ About":
         system_info.render(df)
 
 if __name__ == "__main__":
