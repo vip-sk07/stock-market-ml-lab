@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 
 def render(df: pd.DataFrame):
-    st.markdown('<div class="section-header">🎯 Scenario Simulator <span class="live-badge">Live Prediction</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header">🎯 What-If Planner <span class="live-badge">Live Prediction</span></div>', unsafe_allow_html=True)
     
     model = st.session_state.get("deployed_model")
     feature_cols = st.session_state.get("deployed_features")

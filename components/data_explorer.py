@@ -4,7 +4,7 @@ import pandas as pd
 from styles import metric_row
 
 def render(df: pd.DataFrame):
-    st.markdown('<div class="section-header">📊 Market Data Explorer</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header">📊 Market Overview</div>', unsafe_allow_html=True)
     
     # Professional Style Metric Row
     metric_row({
@@ -18,7 +18,7 @@ def render(df: pd.DataFrame):
 
     left, right = st.columns([2, 1])
     with left:
-        st.subheader("High-Density Data Stream")
+        st.subheader("Recent Market Activity")
         st.dataframe(df.head(100), width="stretch")
     with right:
         st.subheader("Data Quality Audit")

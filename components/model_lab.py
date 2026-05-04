@@ -14,14 +14,14 @@ from sklearn.pipeline import Pipeline
 from utils.preprocessing import make_preprocessor, default_feature_choices
 
 def render(df: pd.DataFrame):
-    st.markdown('<div class="section-header">🔍 Auto-ML Development Laboratory</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header">🧠 AI Predictions</div>', unsafe_allow_html=True)
     render_automl_hub(df)
 
 from sklearn.cluster import KMeans, DBSCAN, AgglomerativeClustering
 from sklearn.metrics import silhouette_score
 
 def render_automl_hub(df: pd.DataFrame):
-    st.markdown("### 🎯 Global Target Configuration")
+    st.markdown("### 🎯 Prediction Goal")
     
     # Filter out datetime columns from valid targets
     valid_targets = ["None (Clustering)"] + [col for col in df.columns if not pd.api.types.is_datetime64_any_dtype(df[col])]
@@ -51,7 +51,7 @@ def render_automl_hub(df: pd.DataFrame):
         mode_name = "Category Prediction" if is_discrete else "Value Forecast"
 
     st.markdown("---")
-    st.markdown(f"**Engine Node Auto-Detected**: `{mode_name}`")
+    st.markdown(f"**AI Mode Identified**: `{mode_name}`")
     
     if is_clustering:
         algos = {
@@ -76,10 +76,10 @@ def render_automl_hub(df: pd.DataFrame):
             "Ridge Engine": Ridge()
         }
         
-    if st.button("🚀 Run Analytical Pipeline"):
+    if st.button("🚀 Start AI Training"):
         feature_cols = default_feature_choices(df, None if is_clustering else target)
         if not feature_cols:
-            st.error("Not enough numeric or valid features to run the pipeline.")
+            st.error("Not enough data to start AI training.")
             return
             
         X = df[feature_cols]
@@ -171,10 +171,10 @@ def render_automl_hub(df: pd.DataFrame):
                 progress.progress((i + 1) / len(algos))
                 
         if best_model is None:
-            st.error("Analytical Pipeline Failed: No models were compatible with the current dataset/target configuration.")
+            st.error("AI Training Interrupted: No compatible patterns were found in the current dataset.")
             return
 
-        status_text.text("Pipeline Execution Complete.")
+        status_text.text("AI Training Complete.")
         
         # Save to session state
         st.session_state["deployed_model"] = best_model
@@ -189,7 +189,7 @@ def render_automl_hub(df: pd.DataFrame):
                 st.session_state["reg_model"] = best_model
         
         st.markdown("---")
-        st.markdown(f"### 👑 Top Performing Node Deployed")
+        st.markdown(f"### 👑 Best AI Engine Selected")
         st.markdown(f"**Target**: `{'None (Clustering)' if is_clustering else target}` | **Features Evaluated**: {len(feature_cols)}")
         
         c1, c2, c3 = st.columns(3)

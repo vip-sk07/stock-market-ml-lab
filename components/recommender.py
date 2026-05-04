@@ -45,7 +45,7 @@ def _compute_scores(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def render(df: pd.DataFrame):
-    st.markdown('<div class="section-header">💡 Smart Stock Recommender</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header">💡 Buy Suggestions</div>', unsafe_allow_html=True)
 
     if "Company" not in df.columns or "Trend_type" not in df.columns:
         st.error("Dataset must contain 'Company' and 'Trend_type' columns for recommendations.")

@@ -3,7 +3,7 @@ import pandas as pd
 from styles import metric_row
 
 def render(df: pd.DataFrame):
-    st.markdown('<div class="section-header">ℹ️ System Architecture & Meta-Data</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header">ℹ️ About the Lab</div>', unsafe_allow_html=True)
     
     st.markdown("""
     ### Advanced Market Synthesis Lab

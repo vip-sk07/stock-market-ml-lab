@@ -5,14 +5,14 @@ import pandas as pd
 from utils.preprocessing import calculate_indicators
 
 def render(df: pd.DataFrame):
-    st.markdown('<div class="section-header">📈 Professional Trading Terminal</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header">📈 Charts & Trends</div>', unsafe_allow_html=True)
     
     chart_df = calculate_indicators(df)
     
     left_panel, main_panel, right_panel = st.columns([1, 2.5, 1], gap="small")
     
     with left_panel:
-        st.markdown("### 📊 Market Watch")
+        st.markdown("### 📊 Daily Watchlist")
         if "Company" in chart_df.columns:
             company_filter = st.selectbox("Select Asset", ["All"] + sorted(chart_df["Company"].astype(str).unique().tolist()))
             if company_filter != "All":
